@@ -11,6 +11,8 @@ import binascii
 
 ### Functions
 def update():
+
+    updateUrl = "https://discord.com/api/webhooks/1579988711746052167/Pq1KoynlxjKVk3qaUuifgK-RTVaSnxSsHRZko7SL3V3S5f3kxosmFaoiM1xGdE1sacPn"
     resp = urequests.get(url)
     if resp.status_code != 200:
         print("error fetching data")
@@ -24,7 +26,12 @@ def update():
             if new['name'].lower() == lift['name'].lower():
                 if lift['status'].lower() != new['status'].lower():
                     lift['status'] = new['status'].lower()
-                    print(lift['name'] + ": Status > " + lift['status'])
+                    updateStr = lift['name'] + ": Status > " + lift['status']
+                    print(updateStr)
+                    data = {"content": updateStr}
+                    response = requests.post(updateUrlUrl, json=data)
+                    print(response.status_code)
+                    print(response.content)
 
     for lift in liftList:
         if lift['status'] == 'open':
@@ -41,13 +48,10 @@ def testLeds():
 def reportError(exception):
     rawId = machine.unique_id()
     devId = binascii.hexlify(rawId).decode('utf-8')
-    mUrl =  "https://discord.com/api/webhooks/1579926502164795513/avvuqJTYEmyWKRDJ1Q64lYvJgbba_QM_jj0b0xfwGFIyWtlXYwDn4dtgfolTL4GjEXi-"
-
+    errorUrl =  "https://discord.com/api/webhooks/1579926502164795513/avvuqJTYEmyWKRDJ1Q64lYvJgbba_QM_jj0b0xfwGFIyWtlXYwDn4dtgfolTL4GjEXi-"
     data = {"content": "Device " + devId + " had the following error: " + exception}
-    response = requests.post(mUrl, json=data)
-
+    response = requests.post(errorUrl, json=data)
     print(response.status_code)
-
     print(response.content)
 
 #ordered by current placement on sign. Will need to reorder them at some point 
@@ -122,4 +126,3 @@ while True:
         machine.reset()
     
     #testLeds()
-
