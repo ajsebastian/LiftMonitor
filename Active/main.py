@@ -34,7 +34,7 @@ def update():
 def testLeds():
     for item in liftList:
         item['led'].on()
-        time.sleep(.1)
+        time.sleep(.5)
         item['led'].off()
 
 
