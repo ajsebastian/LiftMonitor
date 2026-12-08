@@ -6,6 +6,7 @@ import ntptime
 from machine import Pin, PWM
 import json
 import senko
+import binascii
 
 
 ### Functions
@@ -37,6 +38,17 @@ def testLeds():
         time.sleep(.5)
         item['led'].off()
 
+def reportError(exception):
+    rawId = machine.unique_id()
+    devId = binascii.hexlify(rawId).decode('utf-8')
+    mUrl =  "https://discord.com/api/webhooks/1579926502164795513/avvuqJTYEmyWKRDJ1Q64lYvJgbba_QM_jj0b0xfwGFIyWtlXYwDn4dtgfolTL4GjEXi-"
+
+    data = {"content": "Device " + devId + " had the following error: " + exception}
+    response = requests.post(mUrl, json=data)
+
+    print(response.status_code)
+
+    print(response.content)
 
 #ordered by current placement on sign. Will need to reorder them at some point 
 #moved from right side of 
@@ -105,8 +117,8 @@ while True:
         time.sleep(300)
     except Exception as e:
         print("Fatal error:", e)
+        reportError(e)
         time.sleep(5)
         machine.reset()
     
     #testLeds()
-
