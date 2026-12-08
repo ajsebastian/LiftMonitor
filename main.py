@@ -79,12 +79,11 @@ liftList = [quadDict,skyDict,buckDict,timberDict,kpDict,whiffDict,snubDict,drEas
 ### BEGIN LOOP LOGIC
 testLeds()
 wlan = wifimgr.get_connection()
+#Should pass since we've cleared Boot
 if wlan is None:
     print("Could not initialize the network connection.")
     while True:
-        pass  # you shall not pass :D
-else:
-  print("ESP online")
+        pass # waiting for wifimngr
 
 url = 'https://apim-marketing-001.azure-api.net/FeedService/v1/Feed/Facilities/Areas/Lifts/All?resortName=sl&trailSortOrder=1&liftSortOrder=1&parkingSortOrder=0'
 
