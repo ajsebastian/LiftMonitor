@@ -14,7 +14,7 @@ if wlan is None:
         pass  # you shall not pass :D
 else:
   print("ESP online")
-GITHUB_URL = "https://raw.githubusercontent.com/ajsebastian/LiftMonitor/main/Active"
+GITHUB_URL = "https://raw.githubusercontent.com/ajsebastian/LiftMonitor/main/Test"
 OTA = senko.Senko(None, None, url=GITHUB_URL, files=["boot.py", "main.py"])
 
 if OTA.fetch():
