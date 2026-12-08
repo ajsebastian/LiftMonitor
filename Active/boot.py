@@ -14,11 +14,12 @@ if wlan is None:
         pass  # you shall not pass :D
 else:
   print("ESP online")
+GITHUB_URL = "https://raw.githubusercontent.com/ajsebastian/LiftMonitor/tree/main/Active"
+OTA = senko.Senko(None, None, url=GITHUB_URL, files=["boot.py", "main.py"])
 
-OTA = senko.Senko(user="ajsebastian", repo="LiftMonitor", files=["main.py,boot.py,wifimgr.py,wifiConnect.py"])
-
-    if OTA.update():
-        print("Updated to the latest version! Rebooting...")
-        machine.reset()
-    else:
-        print("Files are up to date!")
+if OTA.fetch():
+  print("Newer file versions found! Updating and Rebooting...")
+  OTA.update()
+  machine.reset()
+else:
+  print("Files are up to date!")
