@@ -5,6 +5,7 @@ import utime
 import ntptime
 from machine import Pin, PWM
 import json
+import senko
 
 
 ### Functions
@@ -50,16 +51,16 @@ drEast = Pin(8, Pin.OUT)
 tbar = Pin(7, Pin.OUT)
 
 # PWM
-frequency = 5000
-quadPWM = PWM(47)
-skylinePWMPWMPWM = PWM(38)
-buckPWMPWM = PWM(21)
-timberlinePWM = PWM(18)
-kpPWM = PWM(17)
-whiffPWM = PWM(10)
-snubberPWM = PWM(9)
-drEastPWM = PWM(8)
-tbarPWM = PWM(7)
+# frequency = 5000
+# quadPWM = PWM(47)
+# skylinePWMPWMPWM = PWM(38)
+# buckPWMPWM = PWM(21)
+# timberlinePWM = PWM(18)
+# kpPWM = PWM(17)
+# whiffPWM = PWM(10)
+# snubberPWM = PWM(9)
+# drEastPWM = PWM(8)
+# tbarPWM = PWM(7)
 
 
 quadDict = {"name": "SuperQuad", "status" : "", "led" : quad}
@@ -82,11 +83,11 @@ if wlan is None:
     print("Could not initialize the network connection.")
     while True:
         pass  # you shall not pass :D
-
-print("ESP online")
+else:
+  print("ESP online")
 
 url = 'https://apim-marketing-001.azure-api.net/FeedService/v1/Feed/Facilities/Areas/Lifts/All?resortName=sl&trailSortOrder=1&liftSortOrder=1&parkingSortOrder=0'
-testLeds()
+
 
 while True:
     try:
