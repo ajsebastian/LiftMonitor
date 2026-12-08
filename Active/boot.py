@@ -5,7 +5,7 @@
 #webrepl.start()
 import senko
 import wifimgr
-
+import machine
 
 wlan = wifimgr.get_connection()
 if wlan is None:
