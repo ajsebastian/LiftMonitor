@@ -29,7 +29,7 @@ def update():
                     updateStr = lift['name'] + ": Status > " + lift['status']
                     print(updateStr)
                     data = {"content": updateStr}
-                    response = urequests.post(updateUrlUrl, json=data)
+                    response = urequests.post(updateUrl, json=data)
                     print(response.status_code)
                     print(response.content)
 
