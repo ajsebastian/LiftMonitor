@@ -28,10 +28,10 @@ def update():
                     lift['status'] = new['status'].lower()
                     updateStr = lift['name'] + ": Status > " + lift['status']
                     print(updateStr)
-                    data = {"content": updateStr}
-                    response = urequests.post(updateUrl, json=data)
-                    print(response.status_code)
-                    print(response.content)
+                    #data = {"content": updateStr}
+                    #response = urequests.post(updateUrl, json=data)
+                    #print(response.status_code)
+                    #print(response.content)
 
     for lift in liftList:
         if lift['status'] == 'open':
