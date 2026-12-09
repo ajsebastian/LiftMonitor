@@ -49,8 +49,8 @@ def reportError(exception):
     rawId = machine.unique_id()
     devId = binascii.hexlify(rawId).decode('utf-8')
     errorUrl =  "https://discord.com/api/webhooks/1579926502164795513/avvuqJTYEmyWKRDJ1Q64lYvJgbba_QM_jj0b0xfwGFIyWtlXYwDn4dtgfolTL4GjEXi-"
-    data = {"content": "Device " + devId + " had the following error: " + exception}
-    response = requests.post(errorUrl, json=data)
+    data = {"content": "Device " + devId + " had the following error: " + str(exception)}
+    response = urequests.post(errorUrl, json=data)
     print(response.status_code)
     print(response.content)
 
