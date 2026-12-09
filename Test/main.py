@@ -12,7 +12,7 @@ import binascii
 ### Functions
 def update():
 
-    updateUrl = "https://discord.com/api/webhooks/1579988711746052167/Pq1KoynlxjKVk3qaUuifgK-RTVaSnxSsHRZko7SL3V3S5f3kxosmFaoiM1xGdE1sacPn"
+    #updateUrl = "https://discord.com/api/webhooks/1579988711746052167/Pq1KoynlxjKVk3qaUuifgK-RTVaSnxSsHRZko7SL3V3S5f3kxosmFaoiM1xGdE1sacPn"
     resp = urequests.get(url)
     if resp.status_code != 200:
         print("error fetching data")
@@ -28,10 +28,10 @@ def update():
                     lift['status'] = new['status'].lower()
                     updateStr = lift['name'] + ": Status > " + lift['status']
                     print(updateStr)
-                    data = {"content": updateStr}
-                    response = requests.post(updateUrlUrl, json=data)
-                    print(response.status_code)
-                    print(response.content)
+                    #data = {"content": updateStr}
+                    #response = requests.post(updateUrlUrl, json=data)
+                    #print(response.status_code)
+                    #print(response.content)
 
     for lift in liftList:
         if lift['status'] == 'open':
