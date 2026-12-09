@@ -122,7 +122,7 @@ while True:
     except Exception as e:
         print("Fatal error:", e)
         reportError(e)
-        time.sleep(5)
+        time.sleep(60)
         machine.reset()
     
     #testLeds()
