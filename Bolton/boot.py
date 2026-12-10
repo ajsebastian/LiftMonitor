@@ -6,7 +6,7 @@
 import senko
 import wifimgr
 import machine
-dev = false
+dev = False
 wlan = wifimgr.get_connection()
 if wlan is None:
     print("Could not initialize the network connection.")
