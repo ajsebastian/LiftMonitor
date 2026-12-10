@@ -1,11 +1,17 @@
 import time
 from machine import Pin
+import urequests
 
-# Replace 25 with the correct GPIO number for your board's built-in LED
-led1 = Pin(47, Pin.OUT)
-led2 = Pin(6, Pin.OUT)
-
-while True:
-    led1.toggle()
-    led2.toggle()      # Toggles the LED state (on/off)
-    time.sleep(0.5)   # Wait for 0.5 seconds
+url = 'https://www.boltonvalley.com/wp-admin/admin-ajax.php?action=get_prop_conditions'
+resp = urequests.get(url, timeout=10)
+if resp.status_code != 200:
+    print("error fetching data")
+print("data fetched")
+data = resp.json()
+liftList = data["report"]["facilities"]["lifts"]
+for lift in liftList:
+  if "Open" in lift["statuses"]:
+    print("woo")
+  else:
+    print("boo")
+  

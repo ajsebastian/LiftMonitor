@@ -13,25 +13,22 @@ import binascii
 def update():
     url = 'https://www.boltonvalley.com/wp-admin/admin-ajax.php?action=get_prop_conditions'
     updateUrl = "https://discord.com/api/webhooks/1579988711746052167/Pq1KoynlxjKVk3qaUuifgK-RTVaSnxSsHRZko7SL3V3S5f3kxosmFaoiM1xGdE1sacPn"
-    resp = urequests.get(url)
+    resp = urequests.get(url, timeout=10)
     if resp.status_code != 200:
         print("error fetching data")
         return
     print("data fetched")
     data = resp.json()
+    data = data["report"]["facilities"]["lifts"]
     #print(data)
     #storeList = []
     for lift in liftList:
-        for new in data:
-            if new['name'].lower() == lift['name'].lower():
-                if lift['status'].lower() != new['status'].lower():
-                    lift['status'] = new['status'].lower()
+        for liftData in data:
+            if liftData['name'].lower() == lift['name'].lower():
+                if lift['status'] not in liftData['statuses']:
+                    lift['status'] = liftData['statuses'][0].lower()
                     updateStr = lift['name'] + ": Status > " + lift['status']
                     print(updateStr)
-                    data = {"content": updateStr}
-                    response = requests.post(updateUrlUrl, json=data)
-                    print(response.status_code)
-                    print(response.content)
 
     for lift in liftList:
         if lift['status'] == 'open':
@@ -56,15 +53,12 @@ def reportError(exception):
 
 #ordered by current placement on sign. Will need to reorder them at some point 
 #moved from right side of 
-quad = Pin(47, Pin.OUT)
-skyline = Pin(38, Pin.OUT)
-buck = Pin(21, Pin.OUT)
-timberline = Pin(18, Pin.OUT)
-kp = Pin(17, Pin.OUT)
-whiff = Pin(10, Pin.OUT)
-snubber = Pin(9, Pin.OUT)
-drEast = Pin(8, Pin.OUT)
-tbar = Pin(7, Pin.OUT)
+wilderness = Pin(18, Pin.OUT)
+vista = Pin(17, Pin.OUT)
+midM = Pin(10, Pin.OUT)
+snowflake = Pin(9, Pin.OUT)
+timberline = Pin(8, Pin.OUT)
+mightyMite = Pin(7, Pin.OUT)
 
 # PWM
 # frequency = 5000
@@ -79,18 +73,15 @@ tbar = Pin(7, Pin.OUT)
 # tbarPWM = PWM(7)
 
 
-quadDict = {"name": "SuperQuad", "status" : "", "led" : quad}
-timberDict = {"name": "Timberline", "status" : "", "led" : timberline}
-skyDict = {"name": "Skyline", "status" : "", "led" : skyline}
-whiffDict = {"name": "Whiffletree SuperQuad", "status" : "", "led" : whiff}
-buckDict = {"name": "Bucksaw Express", "status" : "", "led" : buck}
-tbarDict = {"name": "#3 T-Bar/Bateau", "status" : "", "led" : tbar}
-kpDict = {"name": "King Pine", "status" : "", "led" : kp}
-snubDict = {"name": "Snubber", "status" : "", "led" : snubber}
-drEastDict = {"name": "Double Runner East", "status" : "", "led" : drEast}
+wildDict = {"name": "Wilderness", "status" : "", "led" : wilderness}
+vistaDict = {"name": "Vista", "status" : "", "led" : vista}
+midMDict = {"name": "Mid Mountain", "status" : "", "led" : midM}
+snowDict = {"name": "Snowflake", "status" : "", "led" : snowflake}
+timbDict = {"name": "Timberline", "status" : "", "led" : timberline}
+mightyMDict = {"name": "Mighty Mite", "status" : "", "led" : mightyMite}
 
 # Sorted top to bottom, for testLeds
-liftList = [quadDict,skyDict,buckDict,timberDict,kpDict,whiffDict,snubDict,drEastDict,tbarDict]
+liftList = [wildDict,vistaDict,midMDict,snowDict,timbDict,mightyMDict]
 
 ### BEGIN LOOP LOGIC
 testLeds()

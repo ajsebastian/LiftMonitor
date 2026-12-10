@@ -13,7 +13,10 @@ import binascii
 def update():
 
     updateUrl = "https://discord.com/api/webhooks/1579988711746052167/Pq1KoynlxjKVk3qaUuifgK-RTVaSnxSsHRZko7SL3V3S5f3kxosmFaoiM1xGdE1sacPn"
-    resp = urequests.get(url)
+    try:
+        resp = urequests.get(url,timeout=10)
+    except e:
+        reportError(e)
     if resp.status_code != 200:
         print("error fetching data")
         return
@@ -53,6 +56,8 @@ def reportError(exception):
     response = urequests.post(errorUrl, json=data)
     print(response.status_code)
     print(response.content)
+    time.sleep(60)
+    machine.reset()
 
 #ordered by current placement on sign. Will need to reorder them at some point 
 #moved from right side of 
@@ -103,26 +108,21 @@ if wlan is None:
 
 url = 'https://apim-marketing-001.azure-api.net/FeedService/v1/Feed/Facilities/Areas/Lifts/All?resortName=sl&trailSortOrder=1&liftSortOrder=1&parkingSortOrder=0'
 
-
+#Making more granular error checking
 while True:
-    try:
-        ntptime.settime()
-        # Example: EST is UTC-5 (-5 * 3600 = -18000)
-        UTC_OFFSET = -5 * 3600 
-        local_time = time.localtime(time.time() + UTC_OFFSET)
-        # local_time returns: (year, month, mday, hour, minute, second, weekday, yearday)
-        year, month, day, hour, minute, second, _, _ = local_time
-        print(f"{year}-{month:02d}-{day:02d} {hour:02d}:{minute:02d}:{second:02d}")
-        #print(hour)
-        if (hour < 8 or hour >=17):
-            print("Sleeping due to off hours")
-        else:
-            update()
-        time.sleep(300)
-    except Exception as e:
-        print("Fatal error:", e)
-        reportError(e)
-        time.sleep(60)
-        machine.reset()
+    ntptime.settime()
+    # Example: EST is UTC-5 (-5 * 3600 = -18000)
+    UTC_OFFSET = -5 * 3600 
+    local_time = time.localtime(time.time() + UTC_OFFSET)
+    # local_time returns: (year, month, mday, hour, minute, second, weekday, yearday)
+    year, month, day, hour, minute, second, _, _ = local_time
+    print(f"{year}-{month:02d}-{day:02d} {hour:02d}:{minute:02d}:{second:02d}")
+    #print(hour)
+    if (hour < 8 or hour >=17):
+        print("Sleeping due to off hours")
+    else:
+        update()
+    time.sleep(300)
+
     
     #testLeds()

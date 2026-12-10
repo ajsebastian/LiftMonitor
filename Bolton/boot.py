@@ -6,7 +6,7 @@
 import senko
 import wifimgr
 import machine
-
+dev = false
 wlan = wifimgr.get_connection()
 if wlan is None:
     print("Could not initialize the network connection.")
@@ -14,12 +14,12 @@ if wlan is None:
         pass  # you shall not pass :D
 else:
   print("ESP online")
-GITHUB_URL = "https://raw.githubusercontent.com/ajsebastian/LiftMonitor/main/Active"
+GITHUB_URL = "https://raw.githubusercontent.com/ajsebastian/LiftMonitor/main/Bolton"
 OTA = senko.Senko(None, None, url=GITHUB_URL, files=["boot.py", "main.py"])
-
-if OTA.fetch():
-  print("Newer file versions found! Updating and Rebooting...")
-  OTA.update()
-  machine.reset()
-else:
-  print("Files are up to date!")
+if dev == false:
+  if OTA.fetch():
+    print("Newer file versions found! Updating and Rebooting...")
+    OTA.update()
+    machine.reset()
+  else:
+    print("Files are up to date!")
