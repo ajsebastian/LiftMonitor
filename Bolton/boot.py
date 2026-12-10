@@ -16,7 +16,7 @@ else:
   print("ESP online")
 GITHUB_URL = "https://raw.githubusercontent.com/ajsebastian/LiftMonitor/main/Bolton"
 OTA = senko.Senko(None, None, url=GITHUB_URL, files=["boot.py", "main.py"])
-if dev == false:
+if dev == False:
   if OTA.fetch():
     print("Newer file versions found! Updating and Rebooting...")
     OTA.update()
