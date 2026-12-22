@@ -31,10 +31,17 @@ def update():
                     lift['status'] = new['status'].lower()
                     updateStr = lift['name'] + ": Status > " + lift['status']
                     print(updateStr)
-                    #data = {"content": updateStr}
-                    #response = urequests.post(updateUrl, json=data)
-                    #print(response.status_code)
-                    #print(response.content)
+                    #sending to discord server for logging
+                    updateData = {"content": updateStr}
+                    if (dev):
+                      try:
+                          response = urequests.post(updateUrl, json=updateData)
+                          print(response.status_code)
+                          print(response.content)
+                      except OSError as e:
+                          print(f"Discord reporting attempt failed: {e}")
+                          reportError(e)
+
 
     for lift in liftList:
         if lift['status'] == 'open':
@@ -97,26 +104,37 @@ drEastDict = {"name": "Double Runner East", "status" : "", "led" : drEast}
 # Sorted top to bottom, for testLeds
 liftList = [quadDict,skyDict,buckDict,timberDict,kpDict,whiffDict,snubDict,drEastDict,tbarDict]
 
-### BEGIN LOOP LOGIC
+### BEGIN BOOT LOGIC
+
 testLeds()
 wlan = wifimgr.get_connection()
+ntptime.timeout = 10
 #Should pass since we've cleared Boot
 if wlan is None:
     print("Could not initialize the network connection.")
     while True:
         pass # waiting for wifimngr
+#Set time once on boot, rarely fails, will reboot if fails
+try:
+    ntptime.settime()
+    print("Time synced successfully")
+except OSError as e:
+    print(f"NTP attempt failed: {e}")
+    reportError(e)
+    # EST
+UTC_OFFSET = -5 * 3600 
+local_time = time.localtime(time.time() + UTC_OFFSET)
+year, month, day, hour, minute, second, _, _ = local_time
+print(f"Synced Time: {year}-{month:02d}-{day:02d} {hour:02d}:{minute:02d}:{second:02d}")
+
 
 url = 'https://apim-marketing-001.azure-api.net/FeedService/v1/Feed/Facilities/Areas/Lifts/All?resortName=sl&trailSortOrder=1&liftSortOrder=1&parkingSortOrder=0'
 
 #Making more granular error checking
 while True:
-    ntptime.settime()
-    # Example: EST is UTC-5 (-5 * 3600 = -18000)
-    UTC_OFFSET = -5 * 3600 
     local_time = time.localtime(time.time() + UTC_OFFSET)
-    # local_time returns: (year, month, mday, hour, minute, second, weekday, yearday)
     year, month, day, hour, minute, second, _, _ = local_time
-    print(f"{year}-{month:02d}-{day:02d} {hour:02d}:{minute:02d}:{second:02d}")
+    print(f"Run Time: {year}-{month:02d}-{day:02d} {hour:02d}:{minute:02d}:{second:02d}")
     #print(hour)
     if (hour < 8 or hour >=17):
         print("Sleeping due to off hours")
